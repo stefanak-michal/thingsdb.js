@@ -14,11 +14,11 @@ export interface Token {
 }
 
 /**
- * `[]` (empty) = nothing in whitelist, every procedure/room is blocked; `null` = nothing is blocked
+ * Empty object `{}` when no whitelists are configured; `[]` = nothing in whitelist (all blocked); `null` = nothing is blocked
  */
 export interface Whitelists {
-    procedures: string[] | null;
-    rooms: string[] | null;
+    procedures?: string[] | null;
+    rooms?: string[] | null;
 }
 
 export interface UserInfo {

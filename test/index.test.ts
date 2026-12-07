@@ -34,8 +34,8 @@ describe('auth required', () => {
             whitelists: expect.any(Object),
         }));
         expect(info.user_id).toBeGreaterThan(0);
-        expect(info.whitelists.procedures === null || Array.isArray(info.whitelists.procedures)).toBe(true);
-        expect(info.whitelists.rooms === null || Array.isArray(info.whitelists.rooms)).toBe(true);
+        expect(info.whitelists.procedures === undefined || info.whitelists.procedures === null || Array.isArray(info.whitelists.procedures)).toBe(true);
+        expect(info.whitelists.rooms === undefined || info.whitelists.rooms === null || Array.isArray(info.whitelists.rooms)).toBe(true);
     });
 
     test('query with arguments', async () => {
