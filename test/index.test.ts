@@ -22,6 +22,22 @@ describe('auth required', () => {
         await expect(thingsdb.query('@thingsdb', '"Hello World!";')).resolves.toBe('Hello World!');
     });
 
+    test('userInfo', async () => {
+        const info = await thingsdb.userInfo();
+        expect(info).toEqual(expect.objectContaining({
+            name: 'admin',
+            has_password: true,
+            user_id: expect.any(Number),
+            created_at: expect.any(Number),
+            access: expect.any(Array),
+            tokens: expect.any(Array),
+            whitelists: expect.any(Object),
+        }));
+        expect(info.user_id).toBeGreaterThan(0);
+        expect(info.whitelists.procedures === undefined || info.whitelists.procedures === null || Array.isArray(info.whitelists.procedures)).toBe(true);
+        expect(info.whitelists.rooms === undefined || info.whitelists.rooms === null || Array.isArray(info.whitelists.rooms)).toBe(true);
+    });
+
     test('query with arguments', async () => {
         await expect(thingsdb.query('@thingsdb', 'a + b', { a: 1, b: 2 })).resolves.toBe(3);
     });
