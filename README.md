@@ -66,6 +66,7 @@ Every method has comment (annotation) with required information and link to docu
 | leave               | scope: string, ...ids: number[]                                | Leave one or more room(s)                | `Promise<(number\|null)[]>` - Same as join.                                                                                                                  |
 | emit                | scope: string, roomId: number, event: string, args: any[] = [] | Emit an event to a room                  | `Promise<void>`                                                                                                                                              |
 | emitPeers           | scope: string, roomId: number, event: string, args: any[] = [] | Emit an event to the peers in a room (no echo back) | `Promise<void>` |
+| userInfo            |                                                                | Get information about the authenticated user | `Promise<UserInfo>` |
 | addEventListener    | callback: (type: EventType, message: any) => void              | Add listener for events                  | `void`                                                                                                                                                       |
 | removeEventListener | callback: (type: EventType, message: any) => void              | Remove listener for events               | `void`                                                                                                                                                       |
 

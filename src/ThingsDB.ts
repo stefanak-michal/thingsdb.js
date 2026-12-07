@@ -1,5 +1,6 @@
 import { encode, decode } from "messagepack";
 import EventType from "./EventType";
+import { Privilege, TokenStatus, Token, Whitelists, UserInfo } from "./UserInfo";
 const WebSocketClient = require('websocket').w3cwebsocket;
 
 /**
@@ -206,6 +207,17 @@ class ThingsDB {
     }
 
     /**
+     * Send a user info request - Get information about the authenticated user
+     * @link https://docs.thingsdb.io/v1/connect/socket/user-info/
+     * @since ThingsDB v1.14.0
+     */
+    public userInfo(): Promise<UserInfo> {
+        return new Promise((resolve, reject) => {
+            this.pending[this.send(42)] = { resolve: resolve, reject: reject };
+        });
+    }
+
+    /**
      * Add listener for emitted packages in joined rooms
      * @link https://docs.thingsdb.io/v1/listening/
      * @param callback
@@ -257,3 +269,4 @@ class ThingsDB {
 }
 
 export default ThingsDB;
+export type { Privilege, TokenStatus, Token, Whitelists, UserInfo };
